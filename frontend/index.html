@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Think Before You Eat: The Algorithmic Pac-Man</title>
+  <link rel="stylesheet" href="/frontend/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Think Before You Eat <span class="tag">The Algorithmic Pac-Man</span></h1>
+    <p class="subtitle">Each ghost is powered by a different algorithm. Eat pellets, dodge ghosts, and watch the algorithms think in real time.</p>
+  </header>
+
+  <main>
+    <section class="game-area">
+      <canvas id="board" width="630" height="630"></canvas>
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h2 id="overlayTitle">Game Over</h2>
+          <p id="overlayBody"></p>
+          <button id="restartBtn">Play again</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="panel">
+        <h3>Status</h3>
+        <div class="row"><span>Score</span><strong id="score">0</strong></div>
+        <div class="row"><span>Lives</span><strong id="lives">3</strong></div>
+        <div class="row"><span>Pellets</span><strong id="pellets">0 / 0</strong></div>
+        <div class="row"><span>Tick</span><strong id="tick">0</strong></div>
+        <div class="row"><span>Active algo</span><strong id="algo">-</strong></div>
+      </section>
+
+      <section class="panel">
+        <h3>Power-ups (timers)</h3>
+        <div class="row"><span class="badge speed">Speed</span><strong id="puSpeed">0</strong></div>
+        <div class="row"><span class="badge freeze">Freeze</span><strong id="puFreeze">0</strong></div>
+        <div class="row"><span class="badge multi">Score x2</span><strong id="puMulti">0</strong></div>
+        <div class="row"><span class="badge god">Godmode</span><strong id="puGod">0</strong></div>
+        <div class="row"><span class="badge fright">Frightened</span><strong id="puFright">0</strong></div>
+      </section>
+
+      <section class="panel">
+        <h3>Ghosts</h3>
+        <ul id="ghostList"></ul>
+        <label class="toggle">
+          <input type="checkbox" id="showPaths" checked />
+          Show algorithm paths
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="showVisited" />
+          Show visited nodes
+        </label>
+      </section>
+
+      <section class="panel">
+        <h3>Cheat Codes</h3>
+        <p class="hint">Try: GODMODE, SPEEDUP, FREEZE, MULTI</p>
+        <form id="cheatForm">
+          <input id="cheatInput" type="text" placeholder="enter cheat..." autocomplete="off" />
+          <button type="submit">Activate</button>
+        </form>
+        <p id="cheatStatus" class="status"></p>
+      </section>
+
+      <section class="panel">
+        <h3>Leaderboard</h3>
+        <ol id="leaderboard"></ol>
+        <form id="submitForm">
+          <input id="playerName" type="text" placeholder="your name" autocomplete="off" />
+          <button type="submit">Submit score</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h3>Controls</h3>
+        <p class="hint">Arrow keys / WASD to move. Space pauses. R restarts.</p>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/frontend/script.js"></script>
+</body>
+</html>
